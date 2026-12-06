@@ -1,0 +1,75 @@
+/* Desktop workspace canvas: keep content centered and use the available laptop width. */
+.workspace-main > .page-wrap {
+  width: 100%;
+  max-width: 1500px;
+  padding-left: clamp(28px, 4vw, 68px);
+  padding-right: clamp(28px, 4vw, 68px);
+}
+
+.workspace-main .tool-layout {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.workspace-main .profile-card {
+  width: 100%;
+  max-width: none;
+  padding: clamp(22px, 3vw, 40px);
+  margin-inline: auto;
+}
+
+.workspace-main .profile-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.workspace-main .profile-card .field {
+  min-width: 0;
+  gap: 9px;
+}
+
+.workspace-main .profile-card .field input {
+  min-height: 46px;
+  padding-inline: 13px;
+  border-radius: 9px;
+}
+
+.workspace-main .profile-card .tool-submit {
+  min-height: 46px;
+  padding-inline: 18px;
+  border-radius: 9px;
+  margin-top: 22px;
+}
+
+@media (min-width: 1500px) {
+  .workspace-main .profile-form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .workspace-main > .page-wrap {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .workspace-main > .page-wrap {
+    padding: 0 18px 38px;
+  }
+
+  .workspace-main .tool-layout {
+    padding-top: 22px;
+  }
+
+  .workspace-main .profile-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .workspace-main .profile-card {
+    padding: 20px 16px;
+  }
+}
