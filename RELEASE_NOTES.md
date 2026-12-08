@@ -1,5 +1,11 @@
 # CareerNova release notes
 
+## Clerk Google sign-in placement
+
+- Explicitly place Clerk social sign-in buttons above email/password and render them as full-width buttons on both sign-in and sign-up pages.
+- Existing redirect behavior and email/password authentication remain unchanged.
+- Google button visibility still depends on the active Clerk instance having Google enabled for sign-up and sign-in.
+
 ## Roadmap continuity
 
 - The Roadmap page now restores the latest saved AI roadmap, goal, and planning horizon for the signed-in user.
