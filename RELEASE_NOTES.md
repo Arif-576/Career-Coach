@@ -1,5 +1,12 @@
 # CareerNova release notes
 
+## Roadmap continuity
+
+- The Roadmap page now restores the latest saved AI roadmap, goal, and planning horizon for the signed-in user.
+- Added a user-scoped, authenticated read endpoint for the existing `roadmaps` table. No database schema or production data change was needed.
+- Added `PRODUCT_AUDIT.md` with the source-based page audit, architecture risks, product priorities, business hypotheses, and PMF experiments.
+- Verified with `npm run typecheck`, `npm run build`, and `git diff --check`.
+
 ## AI Career Operating System foundation
 
 - Added a resume-or-voice guided onboarding flow that creates a career snapshot, role directions, skill gaps, a 90-day roadmap, course suggestions, and a directional salary outlook.
