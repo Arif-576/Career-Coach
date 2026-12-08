@@ -29,13 +29,15 @@ export async function POST(req: Request) {
     const body = schema.parse(await req.json());
     const db=supabaseAdmin();
     const { data: profile } = await db.from("profiles").select("*").eq("user_id", userId).maybeSingle();
+    const responseLanguage = ({ en:"English",ta:"Tamil",hi:"Hindi",te:"Telugu",kn:"Kannada",ml:"Malayalam" } as Record<string,string>)[profile?.language || "en"] || "English";
+    const currentPage = new URL(req.url).searchParams.get("page") || "career workspace";
     let careerMemory:unknown[]=[];
-    if(body.mode==="interview"){
+    if(body.mode==="interview" && profile?.privacy_preferences?.useCareerMemory!==false){
       const memoriesResult=await db.from("career_memories").select("category,title,detail,evidence").eq("user_id",userId).order("updated_at",{ascending:false}).limit(30);
       if(memoriesResult.error&&memoriesResult.error.code!=="42P01")throw memoriesResult.error;
       careerMemory=memoriesResult.data||[];
     }
-    const prompt = [`MODE: ${body.mode}`, `TONE: ${body.tone || "coach"}`, `USER PROFILE: ${JSON.stringify(body.profile || profile || {})}`, ...(body.mode==="interview"?[`CAREER MEMORY EVIDENCE: ${JSON.stringify(careerMemory)}`]:[]), `GOAL: ${body.goal || body.horizon || "Not specified"}`, `USER INPUT: ${body.input}`, instructions[body.mode]].join("\n\n");
+    const prompt = [`RESPONSE LANGUAGE: Write every user-facing value in ${responseLanguage}. Keep required JSON keys in English.`, `CURRENT PAGE: ${currentPage}. Explain this page when the user asks about the platform.`, `MODE: ${body.mode}`, `TONE: ${body.tone || "coach"}`, `USER PROFILE: ${JSON.stringify(body.profile || profile || {})}`, ...(body.mode==="interview"?[`CAREER MEMORY EVIDENCE: ${JSON.stringify(careerMemory)}`]:[]), `GOAL: ${body.goal || body.horizon || "Not specified"}`, `USER INPUT: ${body.input}`, instructions[body.mode]].join("\n\n");
     const result = await aiClient().chat.completions.create({ model, temperature: 0.5, response_format: { type: "json_object" }, messages: [{ role: "system", content: careerSystem }, { role: "user", content: prompt }] });
     const text = result.choices[0]?.message?.content;
     if (!text) throw new Error("The AI response was empty");

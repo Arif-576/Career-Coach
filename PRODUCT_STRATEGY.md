@@ -1,77 +1,39 @@
-# CareerNova AI — Product & Growth Thesis
+# CareerNova product bet
 
-## The investor read
+## Positioning
 
-Today’s product has a strong feature inventory but a weak answer to “why this instead of ChatGPT?” General career advice, resume rewrites, and mock interviews are easy to reproduce. The winning wedge is a **job-search execution system for early-career professionals and career switchers**: each target role keeps the job description, the candidate’s verified evidence, skill gaps, application stage, next action, and interview learnings together.
+CareerNova should own the messy middle between choosing a direction and getting an offer: take a real target role, compare it with a person’s evidence, close the highest-value gap, prepare for the next conversation, and keep the search moving. A general chatbot forgets the application trail; a jobs network does not build a personal skill plan; a course library is not tied to a specific opportunity. The durable advantage is the structured relationship between profile evidence, role requirements, learning completed, interview practice, and outcomes—with user consent and editable records. Give people an explicit control over whether saved career stories and notes are sent with AI interview or application-prep requests.
 
-LinkedIn now offers natural-language job search across job descriptions and personalizes results using profile/search signals ([LinkedIn](https://www.linkedin.com/help/linkedin/answer/a6889044)). Teal combines job tracking with resume analysis and interview practice, including a paid tier ([Teal](https://help.tealhq.com/en/articles/9530153-teal-vs-teal)). ChatGPT itself documents use cases for creating an application tracker and tailoring application materials ([OpenAI](https://learn.chatgpt.com/use-cases/track-job-applications?translationFallback=zh-Hans)). So “we have AI” or “we have a tracker” is not a moat.
+## Screen decision checks
 
-## 1. Why users would choose CareerNova over ChatGPT
+| Screen | Gain in five minutes | Return tomorrow / delight | Typing removed | Why pay / why not use another tool |
+| --- | --- | --- | --- | --- |
+| Onboarding | Upload a resume or speak a goal; get a career brief, gaps, courses, and a 90-day plan | One clear first action; the plan can change as the user makes progress | Replaces a long assessment with one resume or one short conversation | Saves time across multiple tools by connecting the plan to role preparation; ChatGPT can suggest a plan but does not maintain CareerNova’s application and progress trail |
+| Home | See today’s useful actions and weekly movement | Actions adapt to open roles and completed work; a small progress loop gives a reason to return | No daily journal or manual check-in | Pro value comes from prioritization and role-linked follow-through rather than another static dashboard |
+| Job search | Search a role without knowing a company, including remote work; track promising listings | Each saved role gets connected to evidence, next steps, and later interview preparation | Search uses role/location; application detail is only needed after a real opportunity is found | CareerNova adds fit and preparation around third-party listings. LinkedIn remains the source for its listings and network |
+| Learning | See recommendations tied to the latest plan and mark progress | Roadmap and gap status can respond to learning progress | Avoids browsing a broad catalog without a goal | Paid value is the link between skill gap, course, and target role. Coursera/Udemy remain the providers of course content |
+| Interview | Existing interview practice and role-linked preparation | Feedback and repeated practice can show progress | Voice dictation works in a focused text field on supported browsers | Premium coaching can add human review where AI feedback alone is not enough |
+| Profile | Correct the career context Nova uses and manage data | Better recommendations as context changes | Optional fields stay optional; resume upload remains in Resume Studio | Trust controls and export/deletion improve activation; users should never pay to retrieve or delete their own data |
+| Nova | Ask what to do next or what a page means | Guidance is grounded in the current page and saved career context | Ask by voice in a focused field | Pro can sell deeper role comparisons and higher-volume coaching, while the basic mentor stays useful for free |
 
-- **The role stays attached to the work.** The job description, fit evidence, gaps, notes, status, and follow-up remain connected after the conversation ends.
-- **Advice becomes a sequence.** CareerNova can tell the user what to do next for this role, then continue from the saved application state.
-- **Evidence over invented polish.** Fit assessments separate confirmed profile evidence from missing proof, helping users avoid unsupported resume claims.
-- **Job-search accountability.** A focused pipeline surfaces stale applications, next actions, interview preparation, and outcomes instead of asking users to reconstruct context from old chats.
-- **Coach-friendly workflow.** A future coach or career center can review progress with the user’s consent, bringing human judgment into the loop.
+## Monetization hypotheses
 
-The current implementation begins that product promise with a persistent job tracker and role-specific evidence review. It is a credible product advantage over a blank chat, but it is not yet defensible on its own.
+- **Free:** guided career brief, a limited number of active tracked roles, core roadmap, basic learning suggestions, and a small amount of interview practice. Purpose: rapid activation, referrals, and evidence of outcome value.
+- **Pro (test roughly $10–20/month, not validated):** more active role comparisons, resume tailoring, interview practice history, progress analytics, and plan refreshes. Sell time saved and better follow-through, not generic AI access.
+- **Premium coaching (test per session or short package):** human-reviewed resume/interview feedback for a near-term milestone, grounded in the CareerNova plan. Test supply and repeat demand before scaling operations.
+- **Employer or school partnerships:** consider only after consented aggregate outcomes and reliable user value exist; do not sell identifiable career data or let partner economics weaken user trust.
 
-## 2. Missing features needed for product-market fit
+The near-term business model should prove that users return to work on real roles and complete useful actions. Avoid revenue forecasts until activation, weekly retained searchers, role-to-interview conversion, learning completion, and paid conversion have been measured by cohort. The strongest investor signal is better job-search follow-through and outcomes per user, not more AI messages.
 
-1. **Repeatable job capture:** browser extension, email-forwarding, or a clean URL import flow. Manual paste is acceptable for the first cohort, but too much friction at scale.
-2. **Evidence-backed application kit:** per-role resume version, cover letter, recruiter outreach draft, and interview story bank, each linked to profile evidence and editable by the user.
-3. **Follow-up and stale-role reminders:** user-controlled email/calendar reminders and a next-action queue.
-4. **Outcome loop:** capture response, screen, interview, offer, rejection, and time-to-stage. Use outcomes to learn which recommendations help users advance; do not equate generated fit scores with hiring probability.
-5. **Trust and privacy controls:** export/delete account data, transparent retention, and explicit consent before a coach or institution can view progress.
-6. **A narrower launch segment:** start with one high-need group (recommended: career switchers and recent graduates pursuing product/design/analytics roles), then expand only after retention and outcome data support it.
-7. **Product instrumentation:** activation, saved roles, first evidence review, next-action completion, weekly retained users, interview rate, offer rate, and paid conversion.
+## Retention and growth loops to validate
 
-## 3. Recurring-revenue opportunities
+1. A new user gets a credible plan, then completes a concrete first action before leaving onboarding.
+2. A saved role creates a fit review and a short task list; completed work refreshes the next daily action.
+3. Interview practice reuses the role and the user’s own evidence; outcomes improve future recommendations.
+4. Weekly review shows actual actions and role movement; referrals invite a peer to compare plans, never to expose private progress by default.
 
-- **Free → Job Search Pro:** free profile and a small active-role allowance; paid tier for unlimited roles, saved fit reviews, application kits, reminders, and interview practice.
-- **Time-bound search sprint:** paid 30/60/90-day guided job-search programs with weekly plans and cohort accountability.
-- **Career-center / bootcamp licenses:** per-seat plans with consented progress views, coach work queues, cohort analytics, and branded playbooks.
-- **Human coach marketplace:** paid resume/interview reviews booked inside the workflow; take a disclosed booking fee only after quality and demand are established.
-- **Employer partnerships:** later-stage, clearly labeled opportunities or skills assessments. Avoid selling candidate data or letting paid placement influence fit scores.
+Track onboarding completion, time to first useful action, first role saved, weekly active job seekers, actions completed per active week, interview starts, outcomes reported, learning completion, and paid conversion. Run a short user interview or usability check before extending into new feature families.
 
-Validate willingness to pay with manual concierge cohorts before building billing entitlements or enterprise administration.
+## Release boundaries
 
-## 4. Features competitors cannot easily copy
-
-UI, prompt libraries, and AI-generated resumes are copyable. Potentially durable assets are:
-
-- a consented, longitudinal dataset connecting **candidate evidence → role requirements → actions → hiring-stage outcomes**;
-- a quality system that measures recommendations against real user outcomes, not model confidence;
-- trusted distribution and workflow integration through colleges, bootcamps, career coaches, and alumni communities;
-- a human feedback network that helps calibrate role fit and interview rubrics across industries and geographies.
-
-These become an advantage only with meaningful volume, consent, privacy controls, and demonstrable quality. They are not present-day claims.
-
-## 5. Fastest responsible path toward 10,000 users
-
-Treat 10,000 as a milestone, not a forecast. First prove that 30–50 people in one cohort use the workflow repeatedly and get more interviews or stronger next steps.
-
-1. Recruit 30 career switchers/recent graduates through 3–5 bootcamp or university career teams. Onboard them personally; review saved role assessments weekly.
-2. Offer a free, useful “role fit brief” for one job posting: requirements, evidence, gaps, and interview themes. Make the result easy to export/share without exposing personal data.
-3. Publish role-specific job-search playbooks and examples that rank for practical queries; each playbook leads into the free fit brief.
-4. Turn participating coaches and alumni into distribution partners. Give each cohort a shareable progress summary and referral invitation.
-5. Track activation and outcomes weekly. Fix drop-off before increasing paid acquisition. Expand to new career tracks only after one cohort shows repeat use and credible outcome improvement.
-
-This follows YC’s advice to launch, talk directly with users, find a small group that loves the product, and grow after the product earns word of mouth ([YC essential startup advice](https://www.ycombinator.com/library/4D-yc-s-essential-startup-advice)).
-
-## Implementation in this pass
-
-- Added a persistent job-search pipeline with seven stages, company/role, job URL, location, job description, notes, follow-up date, and next action.
-- Added a per-role fit review that compares the saved job description against the user’s saved profile, labels missing evidence as a gap, and saves next actions/interview themes on that application.
-- Added stage counts and an application-focused dashboard shortcut; exposed the workflow in primary navigation.
-- Updated the landing page to explain the role-by-role product wedge instead of positioning CareerNova as another general-purpose career chatbot.
-
-The first-cohort test should validate whether users add multiple roles, return to update stages, complete next actions, and get more recruiter screens. Do not build the enterprise package or claim a hiring-outcome moat before that evidence exists.
-
-## Evolution implemented after this thesis
-
-The execution loop now includes explainable opportunity scoring, an evidence-constrained application copilot, saved daily missions, event-based weekly reports, a 30-day activity view, repeated skill-gap aggregation, and private referral invites. job_application_events captures role adds, stage changes, fit reviews, copilot use, next-action changes, and completed missions. This creates the first useful longitudinal dataset while leaving personal job details private from invitees. It is a foundation for evaluating whether actions correlate with interview and offer stages, not proof of a moat yet.
-
-## Career Operating System layer
-
-Career memory stores achievements, stories, strengths, preferences, constraints, and feedback as reusable evidence. Career health exposes a transparent activity and readiness composite based on search consistency, a live pipeline, interview practice, relationships, and captured evidence. Interview intelligence separates practice from real interview stages and supports self-reported progression outcomes. A private networking CRM stores contacts, follow-ups, and interaction history. Offer records hold compensation components, equity notes, and decision deadlines. Outcome analytics connect tracked roles, real interviews, logged offers, and acceptances. These records become more useful with continued use; keep the score explicitly non-predictive and do not claim outcome uplift until measured.
+This foundation links plans, learning progress, a role-based external job search, and existing application tracking. Listings are not imported from job boards; static legacy copy is not fully translated; browser voice support depends on the browser; home reminder choices only show or hide in-app sections; and dark styling does not yet cover all legacy surfaces. Validate demand before investing in aggregator contracts, notification delivery, or broader translation work.
