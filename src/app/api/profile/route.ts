@@ -16,7 +16,18 @@ const schema = z.object({
   skills: z.array(z.string().trim().max(80)).max(40).default([]),
   interests: z.array(z.string().trim().max(120)).max(30).default([]),
   weeklyHours: z.number().int().min(1).max(60).default(5),
+  language: z.enum(["en", "ta", "hi", "te", "kn", "ml"]).optional(),
+  theme: z.enum(["system", "light", "dark"]).optional(),
+  notificationPreferences: z.object({ dailyPlan: z.boolean(), weeklyReview: z.boolean() }).optional(),
+  privacyPreferences: z.object({ useCareerMemory: z.boolean() }).optional(),
 });
+
+const preferenceSchema = z.object({
+  language: z.enum(["en", "ta", "hi", "te", "kn", "ml"]).optional(),
+  theme: z.enum(["system", "light", "dark"]).optional(),
+  notificationPreferences: z.object({ dailyPlan: z.boolean(), weeklyReview: z.boolean() }).optional(),
+  privacyPreferences: z.object({ useCareerMemory: z.boolean() }).optional(),
+}).refine((value) => Object.keys(value).length > 0, "Choose a preference to update.");
 
 export async function GET() {
   try {
@@ -54,7 +65,7 @@ export async function PUT(req: Request) {
     failingStatement = "SELECT profiles.user_id WHERE user_id = Clerk user ID";
     const { data: existing, error: existingError } = await db
       .from("profiles")
-      .select("user_id")
+      .select("user_id,language,theme,notification_preferences,privacy_preferences")
       .eq("user_id", userId)
       .maybeSingle();
     if (existingError) throw existingError;
@@ -75,6 +86,10 @@ export async function PUT(req: Request) {
           skills: body.skills,
           interests: body.interests,
           weekly_hours: body.weeklyHours,
+          language: body.language || existing?.language || "en",
+          theme: body.theme || existing?.theme || "system",
+          notification_preferences: body.notificationPreferences || existing?.notification_preferences || { dailyPlan: true, weeklyReview: true },
+          privacy_preferences: body.privacyPreferences || existing?.privacy_preferences || { useCareerMemory: true },
           updated_at: new Date().toISOString(),
         },
         { onConflict: "user_id" },
@@ -107,5 +122,26 @@ export async function PUT(req: Request) {
       },
       { status: 500 },
     );
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const { userId } = await auth();
+    if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const preferences = preferenceSchema.parse(await req.json());
+    const update: Record<string, unknown> = { updated_at: new Date().toISOString() };
+    if (preferences.language) update.language = preferences.language;
+    if (preferences.theme) update.theme = preferences.theme;
+    if (preferences.notificationPreferences) update.notification_preferences = preferences.notificationPreferences;
+    if (preferences.privacyPreferences) update.privacy_preferences = preferences.privacyPreferences;
+    const { data, error } = await supabaseAdmin().from("profiles").update(update).eq("user_id", userId).select("language,theme,notification_preferences,privacy_preferences").maybeSingle();
+    if (error) throw error;
+    if (!data) return NextResponse.json({ error: "Finish setting up your profile before saving preferences." }, { status: 404 });
+    return NextResponse.json({ preferences: data });
+  } catch (error) {
+    if (error instanceof z.ZodError) return NextResponse.json({ error: error.issues[0]?.message || "Choose valid profile settings." }, { status: 400 });
+    const requestId = logApiFailure("/api/profile", error);
+    return NextResponse.json({ error: "Your settings could not be saved. Please try again.", requestId }, { status: 500 });
   }
 }

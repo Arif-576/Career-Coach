@@ -1,7 +1,7 @@
 create extension if not exists pgcrypto;
 -- Clerk IDs are opaque text. RLS is enabled with no client policies; server API validates Clerk identity and uses service role only server-side.
 create table if not exists public.profiles (
- user_id text primary key, display_name text not null, age smallint check(age between 13 and 120), country text not null default '', education text not null default '', "current_role" text not null default '', experience text not null default '', dream_career text not null default '', skills jsonb not null default '[]'::jsonb, interests jsonb not null default '[]'::jsonb, weekly_hours smallint not null default 5 check (weekly_hours between 1 and 60), created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+ user_id text primary key, display_name text not null, age smallint check(age between 13 and 120), country text not null default '', education text not null default '', "current_role" text not null default '', experience text not null default '', dream_career text not null default '', skills jsonb not null default '[]'::jsonb, interests jsonb not null default '[]'::jsonb, weekly_hours smallint not null default 5 check (weekly_hours between 1 and 60), language text not null default 'en' check (language in ('en','ta','hi','te','kn','ml')), theme text not null default 'system' check (theme in ('system','light','dark')), notification_preferences jsonb not null default '{"dailyPlan":true,"weeklyReview":true}'::jsonb, privacy_preferences jsonb not null default '{"useCareerMemory":true}'::jsonb, created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
 -- Repair databases where profiles existed from an older/partial schema.
 alter table public.profiles
@@ -15,6 +15,10 @@ alter table public.profiles
   add column if not exists skills jsonb not null default '[]'::jsonb,
   add column if not exists interests jsonb not null default '[]'::jsonb,
   add column if not exists weekly_hours smallint not null default 5,
+  add column if not exists language text not null default 'en',
+  add column if not exists theme text not null default 'system',
+  add column if not exists notification_preferences jsonb not null default '{"dailyPlan":false,"weeklyReview":false}'::jsonb,
+  add column if not exists privacy_preferences jsonb not null default '{"useCareerMemory":true}'::jsonb,
   add column if not exists created_at timestamptz not null default now(),
   add column if not exists updated_at timestamptz not null default now();
 create table if not exists public.goals (
@@ -40,8 +44,13 @@ alter table public.roadmaps enable row level security;
 alter table public.interview_sessions enable row level security;
 
 create table if not exists public.career_assessments (id uuid primary key default gen_random_uuid(), user_id text not null, kind text not null check(kind in ('analysis','matches')), result jsonb not null, created_at timestamptz not null default now());
+create table if not exists public.learning_progress (
+ id uuid primary key default gen_random_uuid(), user_id text not null, course_key text not null, title text not null check(char_length(title) between 2 and 200), url text not null, status text not null default 'saved' check(status in ('saved','started','completed')), completed_at timestamptz, created_at timestamptz not null default now(), updated_at timestamptz not null default now(), unique(user_id,course_key)
+);
+create index if not exists learning_progress_user_updated_idx on public.learning_progress(user_id,updated_at desc);
 create index if not exists career_assessments_user_created_idx on public.career_assessments(user_id,created_at desc);
 alter table public.career_assessments enable row level security;
+alter table public.learning_progress enable row level security;
 
 create table if not exists public.job_applications (
   id uuid primary key default gen_random_uuid(),
