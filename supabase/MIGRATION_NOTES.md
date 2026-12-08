@@ -1,5 +1,9 @@
 # CareerNova OS migration notes
 
+## Roadmap continuity release
+
+No migration is required. This release reads the most recent roadmap from the existing `public.roadmaps` table and does not modify stored rows or schema.
+
 Applied to Supabase project `rljmnisedtsdqgxnuywm` on 2026-12-08 (Asia/Kolkata).
 
 ## `20261208043206_career_profile_preferences.sql`
